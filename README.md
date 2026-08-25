@@ -1,59 +1,72 @@
-# CinemaUveg
+# 🍿 Cinema UVEG
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Aplicación web desarrollada en **Angular 22** para explorar las películas mejor valoradas y sus detalles técnicos, consumiendo la API REST de [The Movie Database (TMDB)](https://developer.themoviedb.org/docs).
 
-## Development server
+Este proyecto es parte del **Reto 5: Integración de APIs con Angular** del módulo _Programación Web Multiplataforma_ de la Universidad Virtual del Estado de Guanajuato (UVEG).
 
-To start a local development server, run:
+## 🚀 Demo en Vivo
 
-```bash
-ng serve
-```
+Puedes visualizar la aplicación desplegada en Vercel aquí: **[Vercel](https://cinema-uveg-mu.vercel.app/movies)**
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🛠️ Tecnologías Utilizadas
 
-## Code scaffolding
+- **Framework:** Angular 22
+- **Lenguaje:** TypeScript
+- **Arquitectura:** Standalone Components (sin NgModules)
+- **Reactividad:** Signals y Control Flow Nativo (`@if`, `@for`)
+- **Red:** `HttpClient` con la API Fetch nativa.
+- **Estilos:** CSS3 (Diseño Responsivo)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ✨ Características
 
-```bash
-ng generate component component-name
-```
+- **Listado de Películas:** Muestra un grid con las películas _Top Rated_ consumidas directamente desde TMDB.
+- **Detalles Dinámicos:** Al hacer clic en una película, el sistema de enrutamiento dinámico carga la ficha técnica completa (sinopsis, fecha de lanzamiento, valoración).
+- **Manejo de Estado Moderno:** Uso de `signal()` para la gestión del estado reactivo de la interfaz de usuario.
+- **Seguridad en Peticiones:** Implementación de _Headers_ HTTP (`Authorization: Bearer`) para la conexión segura con la API.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## ⚙️ Instalación y Ejecución Local
 
-```bash
-ng generate --help
-```
+Sigue estos pasos para correr el proyecto en tu máquina local:
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 1. Clonar el repositorio
 
 ```bash
-ng test
+git clone https://github.com/quserforgitp/cinema-uveg
+cd cinema-uveg
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### 2. Instalar dependencias
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 3. Configurar variables de entorno
 
-## Additional Resources
+Para que la aplicación funcione, necesitas un **API Read Access Token** (Bearer) de TMDB.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Crea un archivo llamado `environment.ts` dentro de la ruta `src/environments/` (solamente si no existen).
+2. Agrega el siguiente código:
+
+```typescript
+export const environment = {
+  production: false,
+  apiKey: 'TU_BEARER_TOKEN_AQUI',
+};
+```
+
+_Nota: Por seguridad, se recomienda configurar las restricciones de dominio (HTTP Referrer) en el panel de TMDB para proteger tu llave cuando se despliegue a producción._
+
+### 4. Levantar el servidor de desarrollo
+
+```bash
+ng serve -o
+```
+
+La aplicación se abrirá automáticamente en `http://localhost:4200/`.
+
+## 👨‍💻 Autor
+
+- **Helios Barrera Hernández**
+- Matrícula: 24004923
+- Universidad Virtual del Estado de Guanajuato (UVEG)
