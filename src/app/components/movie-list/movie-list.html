@@ -1,0 +1,40 @@
+<!-- Encabezado de la sección -->
+<div class="section-header">
+  <h1 class="section-title">Películas <span class="highlight">Mejor Valoradas</span></h1>
+  <p class="section-subtitle">Las joyas del cine según millones de espectadores</p>
+</div>
+
+<!-- Grid de películas con control flow moderno -->
+<div class="movies-grid">
+  @for (movie of movies(); track movie.id) {
+    <article class="movie-card">
+
+      <!-- Poster con overlay y badge de rating -->
+      <div class="poster-wrapper">
+        <img
+          [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+          [alt]="movie.title"
+          loading="lazy"
+        />
+        <div class="rating-badge">
+          <span class="star">⭐</span>
+          {{ movie.vote_average | number:'1.1-1' }}
+        </div>
+        <div class="poster-overlay"></div>
+      </div>
+
+      <!-- Info de la tarjeta -->
+      <div class="movie-info">
+        <h2 class="movie-title">{{ movie.title }}</h2>
+        <p class="movie-meta">{{ movie.release_date | slice:0:4 }}</p>
+        <a [routerLink]="['/movies', movie.id]" class="details-button">Ver Detalles</a>
+      </div>
+
+    </article>
+  } @empty {
+    <div class="empty-state">
+      <div class="spinner"></div>
+      <p>Cargando películas...</p>
+    </div>
+  }
+</div>
