@@ -1,0 +1,58 @@
+<div class="detail-wrapper">
+
+  <!-- Botón de regreso -->
+  <a routerLink="/movies" class="back-link">← Volver a la lista</a>
+
+  <!-- Detalle de la película -->
+  @if (movie(); as m) {
+    <div class="event-details-card">
+
+      <!-- Poster -->
+      <div class="detail-poster">
+        <img
+          [src]="'https://image.tmdb.org/t/p/w500' + m.poster_path"
+          [alt]="m.title"
+        />
+      </div>
+
+      <!-- Información -->
+      <div class="info-group">
+
+        <h1 class="detail-title">{{ m.title }}</h1>
+
+        <!-- Rating prominente -->
+        <div class="detail-rating">
+          <span style="font-size: 1.5rem;">⭐</span>
+          <span class="rating-value">{{ m.vote_average | number:'1.1-1' }}</span>
+          <span class="rating-label">Calificación<br>TMDB</span>
+        </div>
+
+        <!-- Metadatos -->
+        <div class="detail-meta">
+          <span class="meta-chip">
+            <span class="meta-icon">📅</span>
+            {{ m.release_date | slice:0:4 }}
+          </span>
+          <span class="meta-chip">
+            <span class="meta-icon">🎬</span>
+            Película
+          </span>
+        </div>
+
+        <hr class="detail-divider" />
+
+        <!-- Sinopsis -->
+        <p class="synopsis-label">Sinopsis</p>
+        <p class="synopsis-text">{{ m.overview }}</p>
+
+      </div>
+    </div>
+
+  } @else {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Cargando información de la película...</p>
+    </div>
+  }
+
+</div>
